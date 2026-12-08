@@ -1,0 +1,19 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type PricingplanRequest = {
+  /** The pricing mode. */
+  pricingMode: string;
+  /** The bundle names. */
+  bundleNames?: string[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const pricingplanRequestSchema: Schema<PricingplanRequest> = s.object<PricingplanRequest>(
+  {
+    pricingMode: s.string(),
+    bundleNames: s.optional(s.array(s.string())),
+  },
+  { additionalProperties: s.json() },
+);
